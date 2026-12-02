@@ -1,0 +1,93 @@
+/* Дизайн-токены и базовые стили. Концепция: MONOCHROME FUTURE / DIGITAL MINIMALISM */
+
+@theme {
+  --color-ink: #050505;
+  --color-ink-2: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-2: #171717;
+  --color-snow: #ffffff;
+  --color-mist: #e8e8e8;
+  --color-ash: #888888;
+  --color-ash-2: #a3a3a3;
+  /* Едва заметный холодный оттенок — используется очень точечно */
+  --color-ice: #9fd0ff;
+
+  --font-display: "Unbounded Variable", "Manrope Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-mist);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    background: var(--color-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #ffffff;
+    color: #050505;
+  }
+
+  /* Тонкий скроллбар в тон дизайна */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #333 transparent;
+  }
+
+  /* Хорошо заметный фокус для клавиатуры */
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+}
+
+/* Спокойный режим: упрощённая анимация для тех, кому движение мешает */
+html[data-calm="true"] {
+  scroll-behavior: auto;
+}
+html[data-calm="true"] *,
+html[data-calm="true"] *::before,
+html[data-calm="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+}
